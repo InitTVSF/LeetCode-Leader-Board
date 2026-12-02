@@ -36,6 +36,7 @@ def fetch_user_stats( username : str):
     response.raise_for_status()
     data  = response.json()
     user = data.get("data", {}).get("matchedUser")
+    #print(data)
     #print(f"USER details : {user}")
     count = {'All':0, 'Easy' : 0 , 'Medium' : 0, "Hard": 0 }
     for event in user['submitStats']['acSubmissionNum']:
@@ -53,7 +54,7 @@ def fetch_user_stats( username : str):
     
 
 if __name__ == "__main__":
-    usernames = ["mkanyal001","MKD"]
+    usernames = ["mkanyal001","qXUi13CItq"]
     results = []
     for name in usernames:
         stats = fetch_user_stats(name)
